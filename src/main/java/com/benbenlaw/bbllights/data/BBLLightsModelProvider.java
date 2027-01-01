@@ -14,7 +14,7 @@ import net.minecraft.world.item.Items;
 public class BBLLightsModelProvider extends ModelProvider {
 
     public BBLLightsModelProvider(PackOutput output) {
-        super(output, BBLLights.MOD_ID);
+        super(output);
     }
 
     @Override

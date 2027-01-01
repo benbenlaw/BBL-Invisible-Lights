@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bbllights:iron_invisible_light_placer"
+        "recipes": "bbllights:iron_invisible_light_placer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

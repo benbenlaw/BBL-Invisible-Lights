@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bbllights:invisible_light_spreader"
+        "recipes": "bbllights:invisible_light_spreader"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

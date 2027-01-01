@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "invisible_light",
   "key": {
     "C": "#c:storage_blocks/coal",

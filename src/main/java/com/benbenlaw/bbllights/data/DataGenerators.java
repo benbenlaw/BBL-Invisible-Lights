@@ -1,29 +1,28 @@
 package com.benbenlaw.bbllights.data;
 
 import com.benbenlaw.bbllights.BBLLights;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-
-import java.util.concurrent.CompletableFuture;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 @EventBusSubscriber(modid = BBLLights.MOD_ID)
 public class DataGenerators {
 
     @SubscribeEvent
+    public static void gatherRegistries(GatherDataRegistryEntriesEvent event) {
+        // "minecraft" is needed for the netherite smithing recipe, which is saved under its namespace
+        event.gatherFor(BBLLights.MOD_ID, "minecraft")
+                .lootTable(new LootTableProvider.SubProviderEntry(BBLLightsLootTableProvider.BlockLoot::new, LootContextParamSets.BLOCK))
+                .recipe(BBLLightsRecipes::new);
+    }
+
+    @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
-
-        DataGenerator generator = event.getGenerator();
-        PackOutput packOutput = generator.getPackOutput();
-        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
-
-        generator.addProvider(true, new BBLLightsRecipes.Runner(packOutput, lookupProvider));
-        generator.addProvider(true, new BBLLightsModelProvider(packOutput));
-        generator.addProvider(true, new BBLLightsLangProvider(packOutput));
-        generator.addProvider(true, new BBLLightsLootTableProvider(packOutput, lookupProvider));
-        generator.addProvider(true, new BBLLightsBlockTagsProvider(packOutput, lookupProvider));
+        event.addProvider(BBLLightsModelProvider::new);
+        event.addProvider(BBLLightsLangProvider::new);
+        event.addProvider(output -> new BBLLightsBlockTagsProvider(output, event.registries()));
     }
 }

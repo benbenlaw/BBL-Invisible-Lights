@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 public class BBLLightsLangProvider extends LanguageProvider {
 
     public BBLLightsLangProvider(PackOutput packOutput) {
-        super(packOutput, BBLLights.MOD_ID, "en_us");
+        super(packOutput, "en_us");
     }
 
     @Override

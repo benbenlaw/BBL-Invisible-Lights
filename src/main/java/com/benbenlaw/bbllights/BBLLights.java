@@ -28,7 +28,7 @@ public class BBLLights {
         BBLLightsCreativeTab.CREATIVE_MODE_TABS.register(eventBus);
         BBLLightsDataComponents.COMPONENTS.register(eventBus);
         eventBus.addListener(this::commonSetup);
-        modContainer.registerConfig(ModConfig.Type.COMMON, BBLLightsConfig.SPEC, "bbl/invisible_lights.toml");
+        modContainer.registerConfig(ModConfig.Type.LOCAL, BBLLightsConfig.SPEC, "bbl/invisible_lights.toml");
 
     }
 

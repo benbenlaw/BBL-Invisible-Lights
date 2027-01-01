@@ -65,7 +65,7 @@ public class InvisibleLightSpreaderBlock extends Block implements EntityBlock {
         int lightLevel = 15;
 
         // Scan from closest first, then move further away
-        for (BlockPos darkPos : BlockPos.withinManhattan(pos, range, range, range)) {
+        for (BlockPos darkPos : BlockPos.withinBoxByManhattanDistance(pos, range, range, range)) {
 
             // Only empty air inside the world height is ever used, anything a player or a multiblock put there is left alone
             // Without the height check a dark spot above the world would be picked every scan and nothing would get placed
